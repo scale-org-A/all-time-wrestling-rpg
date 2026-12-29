@@ -1,0 +1,18 @@
+node_modules
+target/*
+!target/*.war
+.git
+.gemini
+.mvn
+.idea
+.vscode
+*.log
+frontend/node_modules
+src/main/frontend/generated
+src/main/frontend/themes/*/generated
+# Large directories not needed for the Maven build
+data/
+docs/
+videos/
+.beads/
+.claude/

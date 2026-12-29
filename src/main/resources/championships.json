@@ -1,0 +1,33 @@
+[ {
+  "name": "ATW World",
+  "tier": "MAIN_EVENTER",
+  "description": "The top title in All Time Wrestling.",
+  "gender": "MALE",
+  "championshipType": "SINGLE",
+  "effect_script": "gainInitiative()",
+  "expansion_code": "BASE_GAME"
+}, {
+  "name": "ATW Women",
+  "tier": "MAIN_EVENTER",
+  "description": "Women's world title.",
+  "gender": "FEMALE",
+  "championshipType": "SINGLE",
+  "effect_script": "modifyRoll(1)",
+  "expansion_code": "ATW_VS_WOW"
+}, {
+  "name": "WOW Women",
+  "tier": "MIDCARDER",
+  "description": "WOW Championship.",
+  "gender": "FEMALE",
+  "championshipType": "SINGLE",
+  "effect_script": "gainHitPoints(2)",
+  "expansion_code": "ATW_VS_WOW"
+}, {
+  "name": "ATW Extreme",
+  "tier": "ROOKIE",
+  "description": "The most extreme title in wrestling. No rules, no limits.",
+  "gender": "MALE",
+  "championshipType": "SINGLE",
+  "effect_script": "addMatchRule('No DQ'); setupWeaponCard()",
+  "expansion_code": "CUSTOM"
+} ]

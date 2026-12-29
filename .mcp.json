@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "graphify": {
+      "type": "http",
+      "url": "https://api.graphify.com/mcp"
+    },
+    "code-review-graph": {
+      "command": "uvx",
+      "args": [ "code-review-graph==2.3.7", "serve" ],
+      "type": "stdio"
+    }
+  }
+}

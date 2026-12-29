@@ -1,0 +1,67 @@
+[ {
+  "key": "CHALLENGE_WEEK_01",
+  "name": "Locker Room Warrior",
+  "description": "Completed the \"Locker Room Attack!!!\" challenge as Rey Jaguar",
+  "xpValue": 50,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_02",
+  "name": "Unbreakable Will",
+  "description": "Completed the \"Broken Neck, Unbreakable Will\" challenge as Kurt Angle",
+  "xpValue": 75,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_03",
+  "name": "Deathmatch King",
+  "description": "Completed the \"All Time King!!!\" Barbwire Exploding Gauntlet as Matt Cardona",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_04",
+  "name": "Timber!!!",
+  "description": "Completed the \"Timber!!!\" challenge by putting André the Giant through a table as Randy Savage",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_05",
+  "name": "Lie, Cheat & Steal",
+  "description": "Completed the \"Lie, Cheat & Steal\" challenge as Eddie Guerrero",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_06",
+  "name": "Who needs friends?",
+  "description": "Completed the \"Who needs friends?\" challenge as your favorite tag team",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_07",
+  "name": "The Pit Awaits",
+  "description": "Completed Deadly Combat Year One: beat Sabu in a Barbwire Exploding Deathmatch as OMZ",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_08",
+  "name": "Whole Damn Show, Down",
+  "description": "Completed Deadly Combat Year Two: beat Rob Van Dam in a Last Man Standing match as OMZ",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_09",
+  "name": "The Spider Unwebbed",
+  "description": "Completed Deadly Combat Year Three: beat Raven in a Cage match as OMZ",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_10",
+  "name": "Lights Out, Darkness",
+  "description": "Completed Deadly Combat Year Four: made Daemon quit in an I Quit match as OMZ",
+  "xpValue": 100,
+  "category": "CHALLENGE"
+}, {
+  "key": "CHALLENGE_WEEK_11",
+  "name": "Freedom Fighter",
+  "description": "Completed Deadly Combat Year Five: won the final gauntlet as OMZ and earned his freedom",
+  "xpValue": 150,
+  "category": "CHALLENGE"
+} ]

@@ -1,0 +1,37 @@
+[ {
+  "name": "The British Bulldogs",
+  "description": "The legendary professional wrestling tag team of cousins Davey Boy Smith (The British Bulldog) and Dynamite Kid (Tom Billington), known for their high-impact style in the 1980s",
+  "members": [ "The British Bulldog", "Dynamite Kid" ],
+  "teamSize": "DUO"
+}, {
+  "name": "The Whole Fuckin' Show",
+  "description": "They blended RVD’s martial arts style with Sabu’s hardcore, table-breaking antics. They won the ECW World Tag Team Championship twice, blending aerial grace with extreme violence.",
+  "members": [ "Rob Van Dam", "Sabu" ],
+  "teamSize": "DUO"
+}, {
+  "name": "The Trailblazers",
+  "description": "High flying duo with amazing moves. With talent that transcends time.",
+  "members": [ "Jax Felix", "Rey Jaguar" ],
+  "teamSize": "DUO"
+}, {
+  "name": "Desolation Smile",
+  "description": "The Ugandan Giant Kamala and the insane Daemon are just a pairing made in hell.",
+  "members": [ "Kamala", "Daemon" ],
+  "teamSize": "DUO"
+}, {
+  "name": "The Mega Powers",
+  "description": "An unlikely but dominant pairing of the Macho Man and the 8th Wonder of the World.",
+  "members": [ "Randy Savage", "André the Giant" ],
+  "teamSize": "DUO"
+}, {
+  "name": "The IInspiration",
+  "description": "A world-renowned duo from Australia, Cassie Lee and Jessie McKay bring a unique blend of comedic arrogance and tactical synergy. As multi-time tag team champions across multiple eras, they rely on their life-long friendship and a 'mental game' that leaves opponents both annoyed and defeated.",
+  "members": [ "Cassie Lee", "Jessie McKay" ],
+  "teamSize": "DUO"
+}, {
+  "name": "The Hurt Business",
+  "description": "Bobby Lashley, MVP, and Shelton Benjamin are a dominant faction that combines Lashley's raw power with MVP's strategic mind and Benjamin's technical prowess. They have held multiple championships across various promotions, using their collective strength and cunning to maintain their position at the top of the wrestling world.",
+  "members": [ "Bobby Lashley", "Shelton Benjamin" ],
+  "teamSize": "DUO",
+  "manager": "MVP"
+} ]

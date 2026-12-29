@@ -1,0 +1,397 @@
+/*
+* Copyright (C) 2025 Software Consulting Dreams LLC
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <www.gnu.org>.
+*/
+package com.github.javydreamercsw.management.ui.view;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.javydreamercsw.base.ai.service.AiSettingsService;
+import com.github.javydreamercsw.base.ui.service.NotificationService;
+import com.github.javydreamercsw.management.event.inbox.AiSettingsChangeBroadcaster;
+import com.github.javydreamercsw.management.service.GameSettingService;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.details.Details;
+import com.vaadin.flow.component.details.DetailsVariant;
+import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.NumberField;
+import com.vaadin.flow.component.textfield.PasswordField;
+import com.vaadin.flow.component.textfield.TextArea;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.spring.annotation.UIScope;
+import jakarta.annotation.security.RolesAllowed;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.stereotype.Component;
+
+@PageTitle("AI Settings")
+@RolesAllowed("ADMIN")
+@Lazy
+@UIScope
+@Component
+public class AiSettingsView extends VerticalLayout {
+
+  private final AiSettingsService aiSettingsService;
+  private final GameSettingService gameSettingService;
+  private final NotificationService notificationService;
+  private final transient AiSettingsChangeBroadcaster aiSettingsChangeBroadcaster;
+
+  private Checkbox aiProviderAuto;
+  private NumberField aiTimeout;
+
+  // OpenAI fields
+  private Checkbox openAIEnabled;
+  private TextField openAIApiUrl;
+  private PasswordField openAIApiKey;
+  private TextField openAIDefaultModel;
+  private TextField openAIPremiumModel;
+  private TextField openAIImageModel;
+  private NumberField openAIMaxTokens;
+  private NumberField openAITemperature;
+
+  // Claude fields
+  private Checkbox claudeEnabled;
+  private TextField claudeApiUrl;
+  private PasswordField claudeApiKey;
+  private TextField claudeModelName;
+
+  // Gemini fields
+  private Checkbox geminiEnabled;
+  private TextField geminiApiUrl;
+  private PasswordField geminiApiKey;
+  private TextField geminiModelName;
+
+  @Autowired
+  public AiSettingsView(
+      final AiSettingsService aiSettingsService,
+      final GameSettingService gameSettingService,
+      final NotificationService notificationService,
+      final AiSettingsChangeBroadcaster aiSettingsChangeBroadcaster) {
+    this.aiSettingsService = aiSettingsService;
+    this.gameSettingService = gameSettingService;
+    this.notificationService = notificationService;
+    this.aiSettingsChangeBroadcaster = aiSettingsChangeBroadcaster;
+    init();
+  }
+
+  private void init() {
+    FormLayout commonSettingsLayout = new FormLayout();
+    aiProviderAuto = new Checkbox("Auto Select Provider", aiSettingsService.isAiProviderAuto());
+    aiProviderAuto.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_PROVIDER_AUTO", String.valueOf(event.getValue()));
+          }
+        });
+    aiTimeout = new NumberField("Timeout (seconds)");
+    aiTimeout.setValue((double) aiSettingsService.getAiTimeout());
+    aiTimeout.addValueChangeListener(
+        event -> {
+          if (event.isFromClient() && event.getValue() != null) {
+            saveSetting("AI_TIMEOUT", String.valueOf(event.getValue().intValue()));
+          }
+        });
+    commonSettingsLayout.add(aiProviderAuto, aiTimeout);
+
+    FormLayout openAISettingsLayout = new FormLayout();
+    openAIEnabled = new Checkbox("Enabled", aiSettingsService.isOpenAIEnabled());
+    openAIEnabled.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OPENAI_ENABLED", String.valueOf(event.getValue()));
+          }
+        });
+    openAIApiUrl = new TextField("API URL", aiSettingsService.getOpenAIApiUrl(), "");
+    openAIApiUrl.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OPENAI_API_URL", event.getValue());
+          }
+        });
+    openAIApiKey =
+        new PasswordField(
+            "API KEY",
+            aiSettingsService.getOpenAIApiKey(),
+            event -> {
+              if (event.isFromClient()) {
+                saveSetting("AI_OPENAI_API_KEY", event.getValue());
+              }
+            });
+    openAIDefaultModel =
+        new TextField("Default Model", aiSettingsService.getOpenAIDefaultModel(), "");
+    openAIDefaultModel.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OPENAI_DEFAULT_MODEL", event.getValue());
+          }
+        });
+    openAIPremiumModel =
+        new TextField("Premium Model", aiSettingsService.getOpenAIPremiumModel(), "");
+    openAIPremiumModel.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OPENAI_PREMIUM_MODEL", event.getValue());
+          }
+        });
+    openAIImageModel = new TextField("Image Model", aiSettingsService.getOpenAIImageModel(), "");
+    openAIImageModel.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OPENAI_IMAGE_MODEL", event.getValue());
+          }
+        });
+    openAIMaxTokens = new NumberField("Max Tokens");
+    openAIMaxTokens.setValue((double) aiSettingsService.getOpenAIMaxTokens());
+    openAIMaxTokens.addValueChangeListener(
+        event -> {
+          if (event.isFromClient() && event.getValue() != null) {
+            saveSetting("AI_OPENAI_MAX_TOKENS", String.valueOf(event.getValue().intValue()));
+          }
+        });
+    openAITemperature = new NumberField("Temperature");
+    openAITemperature.setValue((double) aiSettingsService.getOpenAITemperature());
+    openAITemperature.addValueChangeListener(
+        event -> {
+          if (event.isFromClient() && event.getValue() != null) {
+            saveSetting("AI_OPENAI_TEMPERATURE", String.valueOf(event.getValue()));
+          }
+        });
+    openAISettingsLayout.add(
+        openAIEnabled,
+        openAIApiUrl,
+        openAIApiKey,
+        openAIDefaultModel,
+        openAIPremiumModel,
+        openAIImageModel,
+        openAIMaxTokens,
+        openAITemperature);
+
+    FormLayout claudeSettingsLayout = new FormLayout();
+    claudeEnabled = new Checkbox("Enabled", aiSettingsService.isClaudeEnabled());
+    claudeEnabled.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_CLAUDE_ENABLED", String.valueOf(event.getValue()));
+          }
+        });
+    claudeApiUrl = new TextField("API URL", aiSettingsService.getClaudeApiUrl(), "");
+    claudeApiUrl.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_CLAUDE_API_URL", event.getValue());
+          }
+        });
+    claudeApiKey =
+        new PasswordField(
+            "API KEY",
+            aiSettingsService.getClaudeApiKey(),
+            event -> {
+              if (event.isFromClient()) {
+                saveSetting("AI_CLAUDE_API_KEY", event.getValue());
+              }
+            });
+    claudeModelName = new TextField("Model Name", aiSettingsService.getClaudeModelName(), "");
+    claudeModelName.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_CLAUDE_MODEL_NAME", event.getValue());
+          }
+        });
+    claudeSettingsLayout.add(claudeEnabled, claudeApiUrl, claudeApiKey, claudeModelName);
+
+    FormLayout geminiSettingsLayout = new FormLayout();
+    geminiEnabled = new Checkbox("Enabled", aiSettingsService.isGeminiEnabled());
+    geminiEnabled.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_GEMINI_ENABLED", String.valueOf(event.getValue()));
+          }
+        });
+    geminiApiUrl = new TextField("API URL", aiSettingsService.getGeminiApiUrl(), "");
+    geminiApiUrl.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_GEMINI_API_URL", event.getValue());
+          }
+        });
+    geminiApiKey =
+        new PasswordField(
+            "API KEY",
+            aiSettingsService.getGeminiApiKey(),
+            event -> {
+              if (event.isFromClient()) {
+                saveSetting("AI_GEMINI_API_KEY", event.getValue());
+              }
+            });
+    geminiModelName = new TextField("Model Name", aiSettingsService.getGeminiModelName(), "");
+    geminiModelName.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_GEMINI_MODEL_NAME", event.getValue());
+          }
+        });
+    geminiSettingsLayout.add(geminiEnabled, geminiApiUrl, geminiApiKey, geminiModelName);
+
+    FormLayout pollinationsSettingsLayout = new FormLayout();
+
+    Checkbox pollinationsEnabled =
+        new Checkbox("Enabled", aiSettingsService.isPollinationsEnabled());
+    pollinationsEnabled.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_POLLINATIONS_ENABLED", String.valueOf(event.getValue()));
+          }
+        });
+
+    PasswordField pollinationsApiKey =
+        new PasswordField(
+            "API Key",
+            aiSettingsService.getPollinationsApiKey(),
+            event -> {
+              if (event.isFromClient()) {
+                saveSetting("AI_POLLINATIONS_API_KEY", event.getValue());
+              }
+            });
+
+    pollinationsSettingsLayout.add(pollinationsEnabled, pollinationsApiKey);
+
+    FormLayout ollamaSettingsLayout = new FormLayout();
+
+    TextField ollamaBaseUrl =
+        new TextField("Base URL", aiSettingsService.getOllamaBaseUrl(), "http://localhost:11434");
+    ollamaBaseUrl.setId("ollama-base-url");
+    ollamaBaseUrl.setHelperText(
+        "URL of the local Ollama server. Env var OLLAMA_BASE_URL takes priority.");
+    ollamaBaseUrl.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OLLAMA_BASE_URL", event.getValue());
+          }
+        });
+
+    TextField ollamaModel =
+        new TextField("Model", aiSettingsService.getOllamaModel(), "llama3.2:1b");
+    ollamaModel.setId("ollama-model");
+    ollamaModel.setHelperText("Model tag to pull and use. Env var OLLAMA_MODEL takes priority.");
+    ollamaModel.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OLLAMA_MODEL", event.getValue());
+          }
+        });
+
+    NumberField ollamaMaxTokens = new NumberField("Max Tokens");
+    ollamaMaxTokens.setId("ollama-max-tokens");
+    ollamaMaxTokens.setValue((double) aiSettingsService.getOllamaMaxTokens());
+    ollamaMaxTokens.setMin(1.0);
+    ollamaMaxTokens.setHelperText(
+        "Max output tokens. Reasoning (\"thinking\") tokens count toward this limit. "
+            + "Env var OLLAMA_MAX_TOKENS takes priority.");
+    ollamaMaxTokens.addValueChangeListener(
+        event -> {
+          if (event.isFromClient() && event.getValue() != null) {
+            saveSetting("AI_OLLAMA_MAX_TOKENS", String.valueOf(event.getValue().intValue()));
+          }
+        });
+
+    Checkbox ollamaDisableThinking =
+        new Checkbox("Disable Thinking", aiSettingsService.isOllamaDisableThinking());
+    ollamaDisableThinking.setId("ollama-disable-thinking");
+    ollamaDisableThinking.setHelperText(
+        "Appends /no_think to the system prompt (Qwen3-family hybrid models). "
+            + "Stops hidden reasoning from consuming the token budget; harmless for other models. "
+            + "Env var OLLAMA_DISABLE_THINKING takes priority.");
+    ollamaDisableThinking.addValueChangeListener(
+        event -> {
+          if (event.isFromClient()) {
+            saveSetting("AI_OLLAMA_DISABLE_THINKING", String.valueOf(event.getValue()));
+          }
+        });
+
+    TextArea ollamaExtraParams =
+        new TextArea(
+            "Extra Request Parameters (JSON)", aiSettingsService.getOllamaExtraParams(), "");
+    ollamaExtraParams.setId("ollama-extra-params");
+    ollamaExtraParams.setHelperText(
+        "JSON object merged into the Ollama request body; values here override the defaults above."
+            + " Keys 'model' and 'messages' are reserved and ignored. UI setting only (no env"
+            + " var).");
+    ollamaExtraParams.addValueChangeListener(
+        event -> {
+          if (!event.isFromClient()) {
+            return;
+          }
+          String value = event.getValue() == null ? "" : event.getValue().trim();
+          ObjectMapper mapper = new ObjectMapper();
+          try {
+            if (!mapper.readTree(value).isObject()) {
+              throw new IllegalArgumentException("Not a JSON object");
+            }
+            ollamaExtraParams.setInvalid(false);
+            saveSetting("AI_OLLAMA_EXTRA_PARAMS", value);
+          } catch (Exception e) {
+            ollamaExtraParams.setInvalid(true);
+            ollamaExtraParams.setErrorMessage("Not a valid JSON object");
+            notificationService.showError(
+                "AI_OLLAMA_EXTRA_PARAMS must be a valid JSON object — not saved");
+          }
+        });
+
+    ollamaSettingsLayout.add(
+        ollamaBaseUrl, ollamaModel, ollamaMaxTokens, ollamaDisableThinking, ollamaExtraParams);
+
+    // ── Collapsible sections ─────────────────────────────────────────────────
+    add(
+        section("Common AI Settings", "settings-section-common", true, commonSettingsLayout),
+        section(
+            "Pollinations Settings",
+            "settings-section-pollinations",
+            false,
+            pollinationsSettingsLayout),
+        section(
+            "Ollama Settings (Local AI)", "settings-section-ollama", false, ollamaSettingsLayout),
+        section("OpenAI Settings", "settings-section-openai", false, openAISettingsLayout),
+        section("Claude Settings", "settings-section-claude", false, claudeSettingsLayout),
+        section("Gemini Settings", "settings-section-gemini", false, geminiSettingsLayout));
+  }
+
+  /** Builds a collapsible settings group. */
+  private Details section(
+      final String title,
+      final String id,
+      final boolean opened,
+      final com.vaadin.flow.component.Component... content) {
+    VerticalLayout layout = new VerticalLayout(content);
+    layout.setPadding(false);
+    layout.setSpacing(false);
+    Details details = new Details(title, layout);
+    details.setId(id);
+    details.setOpened(opened);
+    details.addThemeVariants(DetailsVariant.FILLED);
+    details.setWidthFull();
+    return details;
+  }
+
+  private void saveSetting(final String key, final String value) {
+    if (value == null) {
+      return;
+    }
+    gameSettingService.save(key, value);
+    notificationService.showSuccess("Setting '" + key + "' updated!");
+    // Provider availability may have changed — refresh the global indicator everywhere (ATW-ftnb).
+    aiSettingsChangeBroadcaster.broadcast();
+  }
+}
